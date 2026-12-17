@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
   if (!url || !key) return res.status(503).json({ error: 'not_configured' });
   const r = await fetch(url + '/rest/v1/waitlist?on_conflict=email', {
     method: 'POST',
-    headers: { apikey: key, authorization: 'Bearer ' + key, 'content-type': 'application/json', prefer: 'resolution=ignore-duplicates,return=minimal' },
+    headers: Object.assign({ apikey: key, 'content-type': 'application/json', prefer: 'resolution=ignore-duplicates,return=minimal' }, key.startsWith('eyJ') ? { authorization: 'Bearer ' + key } : {}),
     body: JSON.stringify({ name, email, role })
   });
   if (!r.ok) return res.status(502).json({ error: 'store' });
